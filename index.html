@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // โครงสร้าง Flex Message ที่ถูกต้อง
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                type: "carousel",
+                contents: [
+                    {
+                        type: "bubble",
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            contents: [
+                                {
+                                    type: "image",
+                                    url: "https://img2.pic.in.th/addd310666b8fb24b85132bf693c57d5.png",
+                                    size: "full",
+                                    aspectMode: "cover",
+                                    aspectRatio: "2.3:3"
+                                },
+                                {
+                                    type: "button",
+                                    action: {
+                                        type: "uri",
+                                        uri: "https://liff.line.me/2008879450-PZKyR7jE",
+                                        label: "ดูรายละเอียด"
+                                    },
+                                    position: "absolute",
+                                    offsetTop: "70%",
+                                    offsetEnd: "12%",
+                                    offsetStart: "13%",
+                                    offsetBottom: "15%"
+                                }
+                            ],
+                            paddingAll: "none"
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img5.pic.in.th/file/secure-sv1/6daf6a1252ed7fa535650236e4bb8d6c.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                label: "action",
+                                uri: "https://www.youtube.com/shorts/OlZvPvzvxi4"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "สรุปเข้ม GRAMMAR",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : นตท.ธนดล แก้วหาญ",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img5.pic.in.th/file/secure-sv1/-11a9e2612484ee596.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                label: "action",
+                                uri: "https://www.youtube.com/shorts/GeVdjdjvdYs"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "THE SON OF NEPTUNE",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : นตท.ธรรมสรณ์ เหลืองอ่อน",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img2.pic.in.th/-27779b1453ec248b6.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                label: "action",
+                                uri: "https://www.youtube.com/shorts/9EfjPdlw-yk"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "ฟิสิกส์ กลศาสตร์",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : นตท.นาวิน ดาวเรือง",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // เปลี่ยนเป็น LIFF ID ของคุณ
+                await liff.init({ liffId: "2008879450-PZKyR7jE" });  
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("โปรดเปิดในแอป LINE เพื่อใช้งานการแชร์");
+                }
+
+                // สั่งแชร์ (ต้องส่งเป็น Array ของข้อความ)
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    // กรณีผู้ใช้กดยกเลิก
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error("Share Error:", err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาด: <br> ${err.message}`;
+                displayMessage('errorMsg'); 
+                // ไม่ปิดหน้าต่างทันทีเพื่อให้ผู้ใช้เห็น Error
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
